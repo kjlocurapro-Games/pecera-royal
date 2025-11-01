@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pecera Royal</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="icon" href="./assets/port.png" type="image/png">
+<body>
+    <div class="selector-container">
+        <h1>Selecciona el Modo de Juego 🐠</h1>
+        
+        <div class="ruleta-wrapper">
+            <div class="indicador-solido"></div> 
+            
+            <div id="ruleta" class="ruleta">
+                <div class="modo-juego one-player" data-mode="1player" data-text="1 JUGADOR"></div>
+                <div class="modo-juego coming-soon" data-mode="soon1" data-text=""></div>
+                <div class="modo-juego two-players" data-mode="2players" data-text="2 JUGADORES"></div>
+                <div class="modo-juego coming-soon" data-mode="soon2" data-text=""></div>
+            </div>
+
+            <div id="text-overlay" class="text-overlay">
+                <div class="text-mode">1 JUGADOR</div>
+                <div class="text-mode">COMING SOON</div>
+                <div class="text-mode">2 JUGADORES</div>
+                <div class="text-mode">COMING SOON</div>
+            </div>
+        </div>
+        
+        <button id="btn-seleccionar">SELECCIONAR</button>
+        <p id="modo-seleccionado">Modo actual: 1 JUGADOR</p>
+
+        <div class="controles">
+            <button id="prev-btn">◀ Anterior</button>
+            <button id="next-btn">Siguiente ▶</button>
+        </div>
+    </div>
+
+     <audio id="spin" src="./assets/audio/spin.mp3"></audio>
+
+
+    <script src="js/index.js"></script>
+</body>
+</html>

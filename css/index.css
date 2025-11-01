@@ -1,0 +1,200 @@
+/* ======== RESET Y BASE ======== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #00c6ff 0%, #0072ff 100%);
+    font-family: "Poppins", sans-serif;
+    color: #fff;
+    text-align: center;
+}
+
+/* ======== CONTENEDOR PRINCIPAL ======== */
+.selector-container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(6px);
+    max-width: 400px;
+    transition: transform 0.3s ease;
+}
+
+.selector-container:hover {
+    transform: translateY(-5px);
+}
+
+.selector-container h1 {
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+}
+
+/* ======== RULETA ======== */
+.ruleta-wrapper {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 30px auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0d47a1;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3) inset;
+}
+
+/* Indicador (triángulo superior fijo) */
+.indicador-solido {
+    position: absolute;
+    top: -10px;
+    left: 45%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 20px solid #ffeb3b;
+    z-index: 10;
+    transform: scaleY(-1);
+}
+
+/* Disco que gira */
+.ruleta {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: conic-gradient(
+        #2196f3 0deg 90deg,
+        #1e88e5 90deg 180deg,
+        #1976d2 180deg 270deg,
+        #1565c0 270deg 360deg
+    );
+    border-radius: 50%;
+    transition: transform 0.7s cubic-bezier(0.32, 1.04, 0.49, 1.12);
+}
+
+/* Texto giratorio dentro */
+.text-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.32, 1.04, 0.49, 1.12);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.text-mode {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-origin: 0 0;
+    padding-left: 120px;
+    font-size: 16px;
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Posiciones de los textos */
+.text-overlay .text-mode:nth-child(1) { transform: rotate(0deg) translate(-50%, -50%); }
+.text-overlay .text-mode:nth-child(2) { transform: rotate(90deg) translate(-50%, -50%); }
+.text-overlay .text-mode:nth-child(3) { transform: rotate(180deg) translate(-50%, -50%); }
+.text-overlay .text-mode:nth-child(4) { transform: rotate(270deg) translate(-50%, -50%); }
+
+.coming-soon {
+    color: #ff5252;
+}
+
+/* ======== BOTONES ======== */
+#btn-seleccionar {
+    padding: 12px 25px;
+    font-size: 17px;
+    margin-top: 25px;
+    background: linear-gradient(90deg, #ffeb3b, #ffc107);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #333;
+    box-shadow: 0 5px 10px rgba(255, 235, 59, 0.3);
+    transition: all 0.2s ease;
+}
+
+#btn-seleccionar:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 235, 59, 0.4);
+}
+
+#btn-seleccionar:disabled {
+    background: #aaa;
+    color: #eee;
+    cursor: not-allowed;
+}
+
+#modo-seleccionado {
+    margin-top: 10px;
+    font-size: 1rem;
+    color: #fff;
+}
+
+/* ======== CONTROLES ======== */
+.controles {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+    gap: 10px;
+}
+
+.controles button {
+    padding: 8px 15px;
+    background-color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #0072ff;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.controles button:hover {
+    background-color: #e3f2fd;
+    transform: translateY(-1px);
+}
+
+.bubble {
+    position: absolute;
+    bottom: 0;
+    width: 30px;
+    height: 30px;
+    background: rgba(26, 40, 106, 0.6);
+    border-radius: 50%;
+    animation: rise 5s linear infinite;
+    opacity: 1;
+    z-index: -1;
+}
+
+/* Animación de subir y agrandarse ligeramente */
+@keyframes rise {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translateY(-200px) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-600px) scale(0.1);
+        opacity: 0;
+    }
+}

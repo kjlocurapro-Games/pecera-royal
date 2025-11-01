@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pecera Royal - 2 jugadores</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="icon" href="../assets/Fishes/PNG/Moonscale_Bass.png" type="image/png">
+</head>
+<body>
+
+
+    <div id="overlay">
+    <button id="play-btn">🎮 Play</button>
+    <div id="skinsButton">Elegir Skins
+        <img src="../assets/Fishes/PNG/preview.png" id="skinsImg" alt="previw">
+
+    </div>
+    
+    <div id="skins">
+        <div id="jugador1Skins">
+
+           <img id="skinPreview1" src="../assets/Fishes/PNG/lantern_fish.png" alt="default"> 
+            <div id="nextSkin1">></div>
+
+        </div>
+        <button id="ExitSkin">Salir</button>
+        <div id="jugador2Skins">
+
+            <img id="skinPreview2" src="../assets/Fishes/PNG/silverfin_snapper.png" alt="default2"> 
+            <div id="nextSkin2">></div>
+
+        </div>
+    </div>
+</div>
+
+<div id="controls-left">
+  <h3>Jugador </h3>
+  <img id="p1See" src="../assets/Fishes/PNG/silverfin_snapper.png" class="fish">
+  <p>G = Dash</p>
+  <p>F = Bite</p>
+</div>
+
+<div id="controls-right">
+  <h3>Jugador </h3>
+   <img id="p2See" src="../assets/Fishes/PNG/lantern_fish.png" class="fish">
+  <p>Intro = Dash</p>
+  <p>Punto = Bite</p>
+</div>
+
+    <div id="game-container">
+        <img id="player1" src="../assets/Fishes/PNG/silverfin_snapper.png" class="fish">
+        <img id="player2" src="../assets/Fishes/PNG/lantern_fish.png" class="fish">
+    </div>
+    <div id="scoreboard">
+         <div class="hunger-bar-container">
+        <span id="score1" class="hunger-bar"></span>
+        </div>
+         <div class="hunger-bar-container">
+        <span id="score2" class="hunger-bar"></span>
+        </div>
+    </div>
+
+
+
+    <audio id="bite-sound" src="../assets/audio/bite.wav"></audio>
+    <audio id="back" src="../assets/audio/back.mp3"></audio>
+    <audio id="dash" src="../assets/audio/Water drops/Dash.mp3"></audio>
+
+
+    <script src="../js/water.js"></script>
+</body>
+</html>
